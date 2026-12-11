@@ -1236,12 +1236,12 @@
 <script>
     // ===== DATA =====
     const deals = [
-        { id: 1, title: 'خصم ٥٠٪ على هاتف Samsung Galaxy', store: 'مول الإلكترونيات', price: '٢٥٠٠ ج.م', oldPrice: '٥٠٠٠ ج.م', category: 'إلكترونيات', emoji: '📱', discount: '٥٠٪' },
-        { id: 2, title: 'تخفيضات الصيف على الملابس', store: 'موضة أونلاين', price: '٣٥٠ ج.م', oldPrice: '٧٠٠ ج.م', category: 'موضة', emoji: '👕', discount: '٥٠٪' },
-        { id: 3, title: 'وجبة عشاء لشخصين', store: 'مطعم النيل', price: '١٥٠ ج.م', oldPrice: '٣٠٠ ج.م', category: 'مطاعم', emoji: '🍔', discount: '٥٠٪' },
-        { id: 4, title: 'رحلة شاملة إلى الغردقة', store: 'سفر أونلاين', price: '٢٩٩٩ ج.م', oldPrice: '٤٥٠٠ ج.م', category: 'سفر', emoji: '✈️', discount: '٣٣٪' },
-        { id: 5, title: 'ماوس لاسلكي احترافي', store: 'أجهزة دوت كوم', price: '٢٥٠ ج.م', oldPrice: '٤٥٠ ج.م', category: 'أجهزة', emoji: '🖱️', discount: '٤٤٪' },
-        { id: 6, title: 'مجموعة مستحضرات عناية', store: 'بيوتي شوب', price: '٣٨٠ ج.م', oldPrice: '٦٥٠ ج.م', category: 'تجميل', emoji: '💄', discount: '٤٢٪' }
+        { id: 1, isDemo: true, title: 'خصم ٥٠٪ على هاتف Samsung Galaxy', store: 'مول الإلكترونيات', price: '٢٥٠٠ ج.م', oldPrice: '٥٠٠٠ ج.م', category: 'إلكترونيات', emoji: '📱', discount: '٥٠٪' },
+        { id: 2, isDemo: true, title: 'تخفيضات الصيف على الملابس', store: 'موضة أونلاين', price: '٣٥٠ ج.م', oldPrice: '٧٠٠ ج.م', category: 'موضة', emoji: '👕', discount: '٥٠٪' },
+        { id: 3, isDemo: true, title: 'وجبة عشاء لشخصين', store: 'مطعم النيل', price: '١٥٠ ج.م', oldPrice: '٣٠٠ ج.م', category: 'مطاعم', emoji: '🍔', discount: '٥٠٪' },
+        { id: 4, isDemo: true, title: 'رحلة شاملة إلى الغردقة', store: 'سفر أونلاين', price: '٢٩٩٩ ج.م', oldPrice: '٤٥٠٠ ج.م', category: 'سفر', emoji: '✈️', discount: '٣٣٪' },
+        { id: 5, isDemo: true, title: 'ماوس لاسلكي احترافي', store: 'أجهزة دوت كوم', price: '٢٥٠ ج.م', oldPrice: '٤٥٠ ج.م', category: 'أجهزة', emoji: '🖱️', discount: '٤٤٪' },
+        { id: 6, isDemo: true, title: 'مجموعة مستحضرات عناية', store: 'بيوتي شوب', price: '٣٨٠ ج.م', oldPrice: '٦٥٠ ج.م', category: 'تجميل', emoji: '💄', discount: '٤٢٪' }
     ];
 
     const dealsList = document.getElementById('dealsList');
@@ -1254,13 +1254,14 @@
             return;
         }
         container.innerHTML = filtered.map(deal => `
-            <div class="deal-card" data-category="${deal.category}">
+            <div class="deal-card" data-category="${deal.category}" data-demo="${deal.isDemo === true}">
                 <div class="deal-image">
                     ${deal.emoji}
                     <span class="discount-badge">${cityT(deal.discount)}</span>
                 </div>
                 <div class="deal-info">
                     <h3>${cityT(deal.title)}</h3>
+                    ${deal.isDemo === true ? `<small class="demo-label" style="display:block;font-weight:700;margin-bottom:4px">${document.documentElement.lang === "en" ? "Demo offer" : "عرض تجريبي"}</small>` : ""}
                     <div class="store">🏪 ${cityT(deal.store)}</div>
                     <div class="price-row">
                         <span class="current">${cityT(deal.price)}</span>
