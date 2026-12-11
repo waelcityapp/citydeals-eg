@@ -20,32 +20,6 @@
             --bg-dark: #0A0A0A;
             --text-white: #FFFFFF;
             --text-muted: rgba(255,255,255,0.4);
-            
-            --card-bg: rgba(255,255,255,0.03);
-            --card-hover: rgba(255,255,255,0.05);
-            --input-bg: rgba(255,255,255,0.04);
-            --dropdown-bg: rgba(20,20,30,0.95);
-            --hero-bg: linear-gradient(180deg, rgba(20,20,30,1) 0%, rgba(10,10,10,1) 100%);
-            --nav-bg: rgba(10,10,10,0.9);
-            --overlay-bg: linear-gradient(transparent, rgba(0,0,0,0.7));
-            --particle-color: rgba(239,68,68,0.3);
-            --shimmer-gradient: linear-gradient(90deg, transparent, #EF4444, #F59E0B, #EF4444, transparent);
-        }
-
-        /* تنسيقات الوضع الشمسي الفخم والمريح للعين */
-        [data-theme="light"] {
-            --bg-dark: #F8FAFC;
-            --text-white: #0F172A;
-            --text-muted: #64748B;
-            --card-bg: #FFFFFF;
-            --card-hover: #F1F5F9;
-            --input-bg: #E2E8F0;
-            --dropdown-bg: rgba(255, 255, 255, 0.98);
-            --hero-bg: linear-gradient(180deg, #F1F5F9 0%, #F8FAFC 100%);
-            --nav-bg: rgba(255, 255, 255, 0.96);
-            --overlay-bg: linear-gradient(transparent, rgba(0,0,0,0.5));
-            --particle-color: rgba(239,68,68,0.1);
-            --shimmer-gradient: linear-gradient(90deg, transparent, #EF4444, #F59E0B, #EF4444, transparent);
         }
 
         body {
@@ -59,7 +33,6 @@
             padding: 0;
             margin: 0;
             overflow-x: hidden;
-            transition: background 0.3s ease, color 0.3s ease;
         }
 
         .app {
@@ -71,19 +44,17 @@
             z-index: 1;
             overflow-x: hidden;
             padding-bottom: 6rem;
-            transition: background 0.3s ease;
         }
 
         /* ===== HERO SECTION ===== */
         .hero {
-            background: var(--hero-bg);
+            background: linear-gradient(180deg, rgba(20,20,30,1) 0%, rgba(10,10,10,1) 100%);
             padding: 1.5rem 1.5rem 2rem;
             border-radius: 0 0 3rem 3rem;
             position: relative;
             overflow: hidden;
             border-bottom: 1px solid rgba(239,68,68,0.05);
             margin-bottom: 0.5rem;
-            transition: background 0.3s ease;
         }
 
         .hero::before {
@@ -117,6 +88,7 @@
             50% { transform: scale(1.2); opacity: 1; }
         }
 
+        /* جزيئات متوهجة */
         .particles {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -129,7 +101,7 @@
             position: absolute;
             width: 4px;
             height: 4px;
-            background: var(--particle-color);
+            background: rgba(239,68,68,0.3);
             border-radius: 50%;
             animation: floatParticle 8s ease-in-out infinite;
         }
@@ -176,33 +148,28 @@
             50% { filter: drop-shadow(0 0 40px rgba(239,68,68,0.4)); }
         }
 
-        /* الحفاظ الكامل والثابت على ألوان اللوجو البراندينج الأصلي */
         .logo h1 {
             font-size: 1.3rem;
             font-weight: 900;
             letter-spacing: -0.5px;
-            color: #FFFFFF !important; /* ثابت دائماً لخلفية اللوجو الفخمة */
-        }
-        [data-theme="light"] .logo h1 {
-            color: #0F172A !important;
         }
 
         .logo h1 .highlight {
-            background: linear-gradient(135deg, #EF4444, #F59E0B) !important;
-            -webkit-background-clip: text !important;
-            -webkit-text-fill-color: transparent !important;
-            background-clip: text !important;
+            background: linear-gradient(135deg, #EF4444, #F59E0B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .logo .badge {
-            background: rgba(239,68,68,0.12) !important;
-            color: #EF4444 !important;
+            background: rgba(239,68,68,0.12);
+            color: #EF4444;
             font-size: 0.5rem;
             font-weight: 700;
             padding: 0.1rem 0.5rem;
             border-radius: 2rem;
             border: 1px solid rgba(239,68,68,0.1);
-            -webkit-text-fill-color: #EF4444 !important;
+            -webkit-text-fill-color: #EF4444;
             margin-right: 0.2rem;
         }
 
@@ -214,7 +181,7 @@
         }
 
         .header-actions .icon-btn {
-            background: var(--card-bg);
+            background: rgba(255,255,255,0.04);
             backdrop-filter: blur(20px);
             border: 1px solid rgba(255,255,255,0.04);
             padding: 0.4rem;
@@ -229,10 +196,6 @@
             transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
             color: var(--text-white);
             position: relative;
-        }
-
-        [data-theme="light"] .header-actions .icon-btn {
-            border-color: rgba(0,0,0,0.05);
         }
 
         .header-actions .icon-btn:hover {
@@ -253,9 +216,6 @@
             border: 2px solid #0A0A0A;
             animation: dotPulse 2s ease-in-out infinite;
         }
-        [data-theme="light"] .header-actions .icon-btn .notification-dot {
-            border-color: #FFFFFF;
-        }
 
         @keyframes dotPulse {
             0%, 100% { transform: scale(1); opacity: 1; }
@@ -273,14 +233,14 @@
         }
 
         .filter-btn {
-            background: var(--card-bg);
+            background: rgba(255,255,255,0.04);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255,255,255,0.04);
             padding: 0.4rem 1rem;
             border-radius: 2rem;
             font-size: 0.7rem;
             font-weight: 600;
-            color: var(--text-muted);
+            color: rgba(255,255,255,0.5);
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
             font-family: inherit;
@@ -289,18 +249,15 @@
             gap: 0.4rem;
             white-space: nowrap;
         }
-        [data-theme="light"] .filter-btn {
-            border-color: rgba(0,0,0,0.05);
-        }
 
         .filter-btn:hover {
-            background: var(--card-hover);
+            background: rgba(255,255,255,0.06);
             color: var(--text-white);
         }
 
         .filter-btn.active-filter {
             background: linear-gradient(135deg, #EF4444, #DC2626);
-            color: #FFFFFF;
+            color: var(--text-white);
             border-color: transparent;
             box-shadow: 0 4px 25px rgba(239,68,68,0.2);
         }
@@ -317,7 +274,7 @@
             position: absolute;
             top: calc(100% + 6px);
             right: 0;
-            background: var(--dropdown-bg);
+            background: rgba(20,20,30,0.95);
             backdrop-filter: blur(20px);
             border: 1px solid rgba(255,255,255,0.04);
             border-radius: 1.2rem;
@@ -327,10 +284,6 @@
             overflow-y: auto;
             box-shadow: 0 20px 60px rgba(0,0,0,0.5);
             animation: dropdownSlide 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        [data-theme="light"] .dropdown-menu {
-            border-color: rgba(0,0,0,0.05);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
         }
 
         .dropdown-menu.show { display: block; }
@@ -344,7 +297,7 @@
             padding: 0.5rem 0.9rem;
             border-radius: 0.8rem;
             font-size: 0.8rem;
-            color: var(--text-muted);
+            color: rgba(255,255,255,0.6);
             cursor: pointer;
             transition: 0.2s;
             display: flex;
@@ -356,16 +309,10 @@
             background: rgba(255,255,255,0.04);
             color: var(--text-white);
         }
-        [data-theme="light"] .dropdown-item:hover {
-            background: rgba(0,0,0,0.03);
-        }
 
         .dropdown-item .arrow {
             color: rgba(255,255,255,0.1);
             font-size: 0.6rem;
-        }
-        [data-theme="light"] .dropdown-item .arrow {
-            color: rgba(0,0,0,0.2);
         }
 
         .dropdown-submenu {
@@ -374,11 +321,13 @@
             border-right: 1px solid rgba(255,255,255,0.04);
             margin-right: 0.3rem;
         }
-        [data-theme="light"] .dropdown-submenu {
-            border-right-color: rgba(0,0,0,0.05);
-        }
 
         .dropdown-submenu.show { display: block; }
+
+        .dropdown-submenu .dropdown-item {
+            font-size: 0.7rem;
+            padding: 0.3rem 0.8rem;
+        }
 
         /* ===== HERO SLIDER ===== */
         .hero-slider {
@@ -409,6 +358,7 @@
             position: relative;
         }
 
+        /* الصورة الثابتة - صورة الشابة من Pexels */
         .slider-slide img {
             width: 100%;
             height: 180px;
@@ -416,14 +366,17 @@
             display: block;
             border-radius: 1.5rem;
             transition: 0.5s;
-            background: #1a1a2e;
+            background: #1a1a2e; /* خلفية احتياطية */
         }
 
+        /* النص يظهر فوق الصورة وثابت */
         .slider-slide .slide-overlay {
             position: absolute;
-            bottom: 0; left: 0; right: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
             padding: 1.5rem 1rem 1rem;
-            background: var(--overlay-bg);
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
             border-radius: 0 0 1.5rem 1.5rem;
         }
 
@@ -438,6 +391,7 @@
             padding: 0.2rem 0.8rem;
             border-radius: 2rem;
             border: 1px solid rgba(239,68,68,0.08);
+            letter-spacing: 0.5px;
             margin-bottom: 0.3rem;
             backdrop-filter: blur(10px);
         }
@@ -455,7 +409,7 @@
             font-size: 1.3rem;
             font-weight: 900;
             line-height: 1.1;
-            color: #FFFFFF !important; /* نصوص الغلاف فوق الصور تظل بيضاء للفخامة والوضوح */
+            color: #FFFFFF;
             text-shadow: 0 2px 20px rgba(0,0,0,0.5);
         }
 
@@ -468,9 +422,19 @@
 
         .slider-slide .slide-overlay p {
             font-size: 0.75rem;
-            color: rgba(255,255,255,0.7) !important;
+            color: rgba(255,255,255,0.7);
             text-shadow: 0 2px 10px rgba(0,0,0,0.3);
             margin-top: 0.1rem;
+        }
+
+        /* إخفاء أزرار التنقل (لأنها شريحة واحدة) */
+        .slider-btn {
+            display: none;
+        }
+
+        /* إخفاء نقاط التحديد */
+        .slider-dots {
+            display: none;
         }
 
         /* ===== SEARCH BAR ===== */
@@ -481,7 +445,7 @@
         }
 
         .search-bar {
-            background: var(--input-bg);
+            background: rgba(255,255,255,0.04);
             backdrop-filter: blur(20px);
             border: 1px solid rgba(255,255,255,0.04);
             border-radius: 3rem;
@@ -492,20 +456,16 @@
             transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
             box-shadow: 0 4px 30px rgba(0,0,0,0.2);
         }
-        [data-theme="light"] .search-bar {
-            border-color: rgba(0,0,0,0.05);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-        }
 
         .search-bar:focus-within {
-            background: var(--card-hover);
+            background: rgba(255,255,255,0.06);
             border-color: rgba(239,68,68,0.15);
             box-shadow: 0 8px 50px rgba(239,68,68,0.04);
             transform: translateY(-2px);
         }
 
         .search-bar .icon {
-            color: var(--text-muted);
+            color: rgba(255,255,255,0.2);
             font-size: 0.9rem;
             transition: 0.3s;
         }
@@ -525,12 +485,12 @@
         }
 
         .search-bar input::placeholder {
-            color: var(--text-muted);
+            color: rgba(255,255,255,0.2);
             font-weight: 300;
         }
 
         .search-shortcut {
-            color: var(--text-muted);
+            color: rgba(255,255,255,0.1);
             font-size: 0.5rem;
             font-weight: 700;
             padding: 0.1rem 0.4rem;
@@ -560,7 +520,10 @@
         .contest-banner::before {
             content: '';
             position: absolute;
-            top: -50%; left: -50%; width: 200%; height: 200%;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
             background: conic-gradient(
                 from 0deg,
                 transparent 0deg,
@@ -587,6 +550,16 @@
             100% { transform: rotate(360deg); }
         }
 
+        .contest-banner:hover {
+            background: rgba(245,158,11,0.08);
+            border-color: rgba(245,158,11,0.15);
+            animation-play-state: paused;
+        }
+
+        .contest-banner:hover::before {
+            animation-play-state: paused;
+        }
+
         @keyframes pulseBanner {
             0% { transform: scale(1); box-shadow: 0 0 20px rgba(245,158,11,0.02); opacity: 0.9; border-color: rgba(245,158,11,0.1); }
             50% { transform: scale(1.04); box-shadow: 0 0 40px rgba(245,158,11,0.15); opacity: 1; border-color: rgba(245,158,11,0.2); }
@@ -607,9 +580,8 @@
         }
         .contest-banner .text p {
             font-size: 0.6rem;
-            color: var(--text-muted);
+            color: rgba(255,255,255,0.3);
         }
-
         .contest-banner .badge-contest {
             background: rgba(245,158,11,0.12);
             color: #F59E0B;
@@ -631,36 +603,34 @@
             overflow-x: auto;
             padding: 0.3rem 0 0.8rem;
             scrollbar-width: none;
+            -ms-overflow-style: none;
         }
         .categories-scroll::-webkit-scrollbar { display: none; }
 
         .cat-item {
-            background: var(--card-bg);
+            background: rgba(255,255,255,0.03);
             border: 1px solid rgba(255,255,255,0.03);
             padding: 0.4rem 1.2rem;
             border-radius: 2rem;
             font-size: 0.7rem;
             font-weight: 600;
-            color: var(--text-muted);
+            color: rgba(255,255,255,0.4);
             white-space: nowrap;
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
             font-family: inherit;
             backdrop-filter: blur(10px);
         }
-        [data-theme="light"] .cat-item {
-            border-color: rgba(0,0,0,0.04);
-        }
 
         .cat-item:hover {
-            background: var(--card-hover);
+            background: rgba(255,255,255,0.06);
             color: var(--text-white);
             transform: translateY(-1px);
         }
 
         .cat-item.active {
             background: linear-gradient(135deg, #EF4444, #DC2626);
-            color: #FFFFFF;
+            color: var(--text-white);
             border-color: transparent;
             box-shadow: 0 4px 25px rgba(239,68,68,0.25);
             transform: scale(1.02);
@@ -691,6 +661,11 @@
             border-radius: 2rem;
             border: 1px solid rgba(239,68,68,0.05);
         }
+        .section-title a:hover {
+            color: #EF4444;
+            border-color: rgba(239,68,68,0.1);
+            background: rgba(239,68,68,0.03);
+        }
 
         .deals-list {
             padding: 0.3rem 1.2rem 1.5rem;
@@ -700,7 +675,7 @@
         }
 
         .deal-card {
-            background: var(--card-bg);
+            background: rgba(255,255,255,0.03);
             border-radius: 1.2rem;
             border: 1px solid rgba(255,255,255,0.03);
             padding: 0.8rem 1rem;
@@ -712,17 +687,13 @@
             overflow: hidden;
             backdrop-filter: blur(10px);
         }
-        [data-theme="light"] .deal-card {
-            border-color: rgba(0,0,0,0.04);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
-        }
 
         .deal-card::before {
             content: '';
             position: absolute;
             top: 0; left: 0; right: 0;
             height: 2px;
-            background: var(--shimmer-gradient);
+            background: linear-gradient(90deg, transparent, #EF4444, #F59E0B, #EF4444, transparent);
             opacity: 0;
             transition: all 0.5s ease;
             background-size: 200% 100%;
@@ -735,10 +706,10 @@
         }
 
         .deal-card:hover {
-            background: var(--card-hover);
+            background: rgba(255,255,255,0.05);
             transform: translateY(-3px) scale(1.01);
             border-color: rgba(239,68,68,0.08);
-            box-shadow: 0 12px 50px rgba(0,0,0,0.15);
+            box-shadow: 0 12px 50px rgba(0,0,0,0.3);
         }
         .deal-card:hover::before { opacity: 1; }
 
@@ -807,9 +778,8 @@
         }
         .deal-info .price-row .old {
             font-size: 0.6rem;
-            color: var(--text-muted);
+            color: rgba(255,255,255,0.15);
             text-decoration: line-through;
-            opacity: 0.5;
         }
         .deal-info .price-row .save {
             background: rgba(239,68,68,0.08);
@@ -821,13 +791,99 @@
             border: 1px solid rgba(239,68,68,0.05);
         }
 
+        /* ===== PAYMENT ===== */
+        .payment-section {
+            padding: 0.3rem 1.2rem 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.02);
+            margin: 0.3rem 1.2rem 0;
+            padding-top: 1rem;
+        }
+
+        .pay-btn {
+            background: linear-gradient(135deg, #EF4444, #DC2626);
+            color: #FFFFFF;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 3rem;
+            font-weight: 800;
+            font-size: 0.85rem;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: inherit;
+            box-shadow: 0 4px 35px rgba(239,68,68,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pay-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+            animation: rotateGlow 8s linear infinite;
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .pay-btn:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 8px 50px rgba(239,68,68,0.3);
+        }
+
+        .payment-iframe-container {
+            display: none;
+            margin-top: 0.8rem;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.03);
+            height: 340px;
+        }
+
+        .payment-iframe-container.active {
+            display: block;
+            animation: slideDown 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .payment-iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: rgba(255,255,255,0.2);
+        }
+        .empty-state .big-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.5;
+        }
+
         /* ===== BOTTOM NAV ===== */
         .bottom-nav {
             position: fixed;
-            bottom: 0; left: 0; right: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
             max-width: 480px;
             margin: 0 auto;
-            background: var(--nav-bg);
+            background: rgba(10,10,10,0.9);
             backdrop-filter: blur(20px);
             border-top: 1px solid rgba(255,255,255,0.04);
             display: flex;
@@ -836,11 +892,6 @@
             padding: 0.5rem 0.8rem 0.8rem;
             z-index: 100;
             border-radius: 1.5rem 1.5rem 0 0;
-            transition: background 0.3s ease;
-        }
-        [data-theme="light"] .bottom-nav {
-            border-top-color: rgba(0,0,0,0.05);
-            box-shadow: 0 -4px 30px rgba(0,0,0,0.03);
         }
 
         .nav-item {
@@ -854,7 +905,7 @@
             border-radius: 0.8rem;
             background: transparent;
             border: none;
-            color: var(--text-muted);
+            color: rgba(255,255,255,0.3);
             font-family: inherit;
             position: relative;
         }
@@ -878,7 +929,7 @@
             border-radius: 2px;
             box-shadow: 0 0 15px rgba(239,68,68,0.3);
         }
-        .nav-item:hover { color: var(--text-white); }
+        .nav-item:hover { color: rgba(255,255,255,0.6); }
         .nav-item .nav-badge {
             position: absolute;
             top: 0; right: 2px;
@@ -890,25 +941,6 @@
             border-radius: 2rem;
             border: 1px solid #0A0A0A;
         }
-        [data-theme="light"] .nav-item .nav-badge {
-            border-color: #FFFFFF;
-        }
-
-        /* ===== ANIMATIONS ===== */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px) scale(0.97); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        .deal-card {
-            animation: fadeUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-        .deal-card:nth-child(1) { animation-delay: 0.05s; }
-        .deal-card:nth-child(2) { animation-delay: 0.10s; }
-        .deal-card:nth-child(3) { animation-delay: 0.15s; }
-        .deal-card:nth-child(4) { animation-delay: 0.20s; }
-        .deal-card:nth-child(5) { animation-delay: 0.25s; }
-        .deal-card:nth-child(6) { animation-delay: 0.30s; }
 
         /* ===== RESPONSIVE ===== */
         @media (max-width: 420px) {
@@ -932,17 +964,81 @@
             .deal-image { width: 50px; min-width: 50px; height: 50px; font-size: 1.4rem; border-radius: 0.8rem; }
             .deal-info h3 { font-size: 0.7rem; }
             .deals-list { padding: 0.2rem 0.8rem 1rem; gap: 0.5rem; }
+            .payment-section { padding: 0.2rem 0.8rem 1rem; margin: 0 0.8rem; }
+            .pay-btn { font-size: 0.75rem; padding: 0.6rem 0.8rem; }
             .dropdown-menu { min-width: 160px; }
             .bottom-nav { padding: 0.3rem 0.5rem 0.5rem; }
             .nav-item .nav-icon { font-size: 1.1rem; }
             .nav-item .nav-label { font-size: 0.45rem; }
         }
 
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .deal-card {
+            animation: fadeUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .deal-card:nth-child(1) { animation-delay: 0.05s; }
+        .deal-card:nth-child(2) { animation-delay: 0.10s; }
+        .deal-card:nth-child(3) { animation-delay: 0.15s; }
+        .deal-card:nth-child(4) { animation-delay: 0.20s; }
+        .deal-card:nth-child(5) { animation-delay: 0.25s; }
+        .deal-card:nth-child(6) { animation-delay: 0.30s; }
+
         ::-webkit-scrollbar { width: 3px; height: 3px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(239,68,68,0.2); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(239,68,68,0.3); }
+        .period-section + .period-section { margin-top: 0.4rem; }
+    .period-empty { border: 1px solid rgba(255,255,255,.09); border-radius: 1rem; background: rgba(255,255,255,.035); color: var(--text-white); opacity: .8; padding: .85rem 1rem; font-size: .875rem; }
+        .period-shortcuts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; padding:.25rem .8rem .55rem; }
+    .period-shortcuts a { min-height:44px; display:grid; place-items:center; padding:.25rem .3rem; text-align:center; color:white; font-size:clamp(.72rem,3.25vw,.95rem); line-height:1.35; font-weight:800; text-decoration:none; border:1px solid rgba(239,68,68,.35); background:rgba(239,68,68,.12); border-radius:.85rem; }
+    .period-shortcuts a:focus-visible { outline:2px solid #F59E0B; outline-offset:2px; }
+    #todayTitle,#weekTitle,#monthTitle { scroll-margin-top:1rem; }
     </style>
-</head>
+<style>.city-language-toggle{font:700 .85rem Cairo,Arial,sans-serif;background:#251416;color:#ffb2ad;border:1px solid #743436;border-radius:999px;padding:7px 12px;min-height:36px;cursor:pointer;white-space:nowrap}.city-language-toggle:focus-visible{outline:2px solid #F59E0B;outline-offset:3px}.city-language-group{display:flex;align-items:center;gap:8px}html[dir=ltr] .card{text-align:start}html[dir=ltr] .dropdown-menu{right:auto;left:0}html[dir=ltr] .dropdown-submenu{padding-right:0;padding-left:1rem;border-right:0;border-left:1px solid rgba(255,255,255,.1);margin-right:0;margin-left:.3rem}html[dir=ltr] .logo .badge{margin-right:0;margin-left:.2rem}html[dir=ltr] .dropdown-item .arrow{transform:rotate(180deg)}</style><script>(()=>{'use strict';const dictionary={"CityApp: دليل المدينة والعروض والخصومات في مكان واحد.":"CityApp: your local business directory and deals, all in one place.","دليل المدينة والعروض والخصومات":"Local directory & deals","دليل المدينة والعروض":"Local directory & deals","دليل وعروض في مكان واحد":"Local businesses and offers, all in one place","اكتشف مدينتك":"Explore your city","دوّر على مكان أو خدمة، أو شوف العروض والخصومات القريبة منك.":"Find local businesses and services, or discover great deals near you.","تحب تبدأ بإيه؟":"What are you looking for?","بتدور على مكان أو خدمة؟ ابدأ بالنشاط اللي محتاجه.":"Find the places and services you need, right in your city.","ابحث عن نشاط":"Find a business","عروض وخصومات":"Offers & deals","شوف العروض من المحلات والأماكن في مدينتك.":"Discover offers from local shops and businesses.","شوف العروض":"Browse deals","دليل المدينة":"Local directory","← الصفحة الرئيسية":"Back to home →","ابحث عن الأنشطة والأماكن والخدمات في مدينتك.":"Discover local businesses, places and services.","اسم النشاط أو الخدمة":"Business or service name","البحث غير متاح بعد لأن بيانات دليل المدينة لم تُربط.":"Search will be available once the local directory is connected.","أضف نشاطك":"List your business","انشر عرضك":"Post an offer","نموذج إضافة النشاط غير متاح في النظام الحالي. لا يتم تسجيل أو إرسال أي بيانات من هذه المعاينة.":"Business listings are not available yet. No information is collected or submitted in this demo.","نموذج نشر العرض غير متاح في النظام الحالي. لا يتم تسجيل أو إرسال أي بيانات من هذه المعاينة.":"Offer submissions are not available yet. No information is collected or submitted in this demo.","الرجوع إلى دليل المدينة":"Back to the directory","الرجوع إلى العروض والخصومات":"Back to deals","نسخة معاينة":"Demo version","عروض المدينة":"Local deals","أفضل العروض والخصومات في مدينتك":"Discover the best deals and savings in your city","المحافظات":"Governorates","القاهرة":"Cairo","مدينة نصر":"Nasr City","مصر الجديدة":"Heliopolis","الزمالك":"Zamalek","المعادي":"Maadi","الجيزة":"Giza","الدقي":"Dokki","المهندسين":"Mohandessin","الهرم":"Al Haram","فيصل":"Faisal","الإسكندرية":"Alexandria","سموحة":"Smouha","ستانلي":"Stanley","المنتزة":"Montaza","الفئات":"Categories","إلكترونيات":"Electronics","موضة":"Fashion","مطاعم":"Restaurants","سفر":"Travel","تجميل":"Beauty","أجهزة":"Devices","شابة تتسوق":"Woman shopping","عروض حصرية اليوم":"Today's exclusive deals","أفضل العروض":"The best deals","في مدينتك":"in your city","اكتشف أقوى الخصومات من متاجرك المفضلة":"Unlock great savings at your favorite stores","ابحث عن عروض أو متاجر...":"Search deals or stores...","مسابقات CityDeals لهذا الأسبوع":"This week's CityDeals giveaways","اربح جوائز قيمة مع كل عملية شراء":"Win exciting prizes with every purchase","جديد":"New","الكل":"All","اختار فترة العروض":"Choose a deal period","عروض اليوم":"Today's deals","عروض هذا الأسبوع":"This week's deals","عروض هذا الشهر":"This month's deals","عرض الكل →":"View all →","اشتري الآن":"Buy now","بوابة الدفع الآمنة":"Secure checkout","الرئيسية":"Home","المفضلة":"Favorites","الملف الشخصي":"Profile","خصم ٥٠٪ على هاتف Samsung Galaxy":"50% off a Samsung Galaxy phone","مول الإلكترونيات":"Electronics Mall","تخفيضات الصيف على الملابس":"Summer fashion sale","موضة أونلاين":"Fashion Online","وجبة عشاء لشخصين":"Dinner for two","مطعم النيل":"Nile Restaurant","رحلة شاملة إلى الغردقة":"All-inclusive trip to Hurghada","سفر أونلاين":"Travel Online","ماوس لاسلكي احترافي":"Professional wireless mouse","أجهزة دوت كوم":"Devices.com","مجموعة مستحضرات عناية":"Personal care set","بيوتي شوب":"Beauty Shop","وفر":"Save","لا توجد عروض مطابقة للبحث":"No deals match your search.","مفيش عروض للأسبوع ده حاليًا.":"No deals this week yet.","مفيش عروض للشهر ده حاليًا.":"No deals this month yet.","إغلاق الدفع":"Close checkout","ج.م":"EGP","٪":"%"};const key='cityapp.language';const url=new URL(location.href);let saved;try{saved=localStorage.getItem(key)}catch{}const lang=['ar','en'].includes(url.searchParams.get('lang'))?url.searchParams.get('lang'):saved==='en'?'en':'ar';try{localStorage.setItem(key,lang)}catch{}const root=document.documentElement;root.lang=lang;root.dir=lang==='en'?'ltr':'rtl';const keys=Object.keys(dictionary).sort((a,b)=>b.length-a.length);const escaped=keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));const pattern=new RegExp(escaped.join('|'),'g');const t=s=>lang==='en'?String(s??'').replace(pattern,k=>dictionary[k]).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)):String(s??'');window.cityT=t;window.CityI18n={lang,t};document.addEventListener('DOMContentLoaded',()=>{if(lang==='en'){const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement?.closest('script,style,textarea,[data-language-toggle],[data-theme-toggle]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});let n;while(n=walker.nextNode())n.nodeValue=t(n.nodeValue);document.title=t(document.title);document.querySelectorAll('[placeholder],[title],[alt],[aria-label],meta[name=description]').forEach(el=>['placeholder','title','alt','aria-label','content'].forEach(a=>{if(el.hasAttribute(a))el.setAttribute(a,t(el.getAttribute(a)))}));}document.querySelectorAll('[data-language-toggle]').forEach(btn=>{btn.textContent=lang==='ar'?'English':'العربية';btn.lang=lang==='ar'?'en':'ar';btn.dir=lang==='ar'?'ltr':'rtl';btn.setAttribute('aria-label',lang==='ar'?'Switch to English':'التبديل إلى العربية');btn.addEventListener('click',()=>{const next=lang==='ar'?'en':'ar';try{localStorage.setItem(key,next)}catch{}const u=new URL(location.href);u.searchParams.set('lang',next);location.assign(u.href)});});document.querySelectorAll('a[href^="/"]').forEach(a=>{const u=new URL(a.getAttribute('href'),location.origin);if(u.origin===location.origin){u.searchParams.set('lang',lang);a.setAttribute('href',u.pathname+u.search+u.hash)}});});})();</script><style>
+:root{--city-bg:#0a0a0a;--city-surface:#14141e;--city-text:#fff;--city-muted:#c9c4ca;--city-border:#3b3032;--city-accent:#ef4444;--city-accent-text:#ff9592;--city-control:#251416}
+:root[data-theme=light]{color-scheme:light;--city-bg:#faf8f7;--city-surface:#fff;--city-text:#211b20;--city-muted:#625a62;--city-border:#e5d7d5;--city-accent:#dc2626;--city-accent-text:#a91d27;--city-control:#fff2ef;--bg:var(--city-bg);--card:var(--city-surface);--line:var(--city-border);--accent:var(--city-accent);--type:var(--city-text);--muted:var(--city-muted);--bg-dark:var(--city-bg);--text-white:var(--city-text);--text-muted:var(--city-muted)}
+.city-theme-toggle{font:700 1.1rem system-ui,sans-serif;line-height:1;display:inline-grid;place-items:center;min-width:36px;height:36px;border:1px solid #743436;border-radius:999px;background:var(--city-control);color:var(--city-accent-text);cursor:pointer;flex-shrink:0}
+.city-theme-toggle:focus-visible{outline:2px solid #f59e0b;outline-offset:3px}
+[data-theme=light] body,[data-theme=light] .app{background:var(--city-bg);color:var(--city-text)}
+[data-theme=light] .hero{background:linear-gradient(135deg,#fff0ed,#fff);border-color:var(--city-border)}
+[data-theme=light] .hero p,[data-theme=light] .card small,[data-theme=light] footer{color:var(--city-muted)}
+[data-theme=light] .card,[data-theme=light] .card[href]{background:var(--city-surface);border-color:var(--city-border);color:var(--city-text);box-shadow:0 5px 18px #4b20200b}
+[data-theme=light] .card strong span{color:var(--city-muted)!important}
+[data-theme=light] .card .tag,[data-theme=light] .eyebrow{color:var(--city-accent-text)}
+[data-theme=light] .label,[data-theme=light] .city-language-toggle,[data-theme=light] .city-theme-toggle{background:var(--city-control);color:var(--city-accent-text);border-color:#e6bcb8}
+[data-theme=light] .highlight{background-image:linear-gradient(135deg,#c41d29,#9d4b08)}
+[data-theme=light] a[style*="#ff9592"]{color:var(--city-accent-text)!important}
+[data-theme=light] input[style*="#14141e"]{background:white!important;color:var(--city-text)!important;border-color:var(--city-border)!important}
+[data-theme=light] .header-actions .icon-btn,[data-theme=light] .filter-btn,[data-theme=light] .search-bar,[data-theme=light] .cat-item,[data-theme=light] .deal-card,[data-theme=light] .period-empty{background:white;color:var(--city-text);border-color:var(--city-border);box-shadow:none}
+[data-theme=light] .filter-btn.active-filter,[data-theme=light] .cat-item.active{background:#b91c1c;color:white;border-color:#b91c1c}
+[data-theme=light] .dropdown-menu{background:white;border-color:var(--city-border);box-shadow:0 12px 30px #35222220}
+[data-theme=light] .dropdown-item{color:var(--city-text)}
+[data-theme=light] .dropdown-item:hover{background:#fff1ed;color:var(--city-text)}
+[data-theme=light] .dropdown-submenu{border-color:var(--city-border)}
+[data-theme=light] .search-bar input,[data-theme=light] .search-bar input::placeholder,[data-theme=light] .search-shortcut{color:var(--city-muted)}
+[data-theme=light] .contest-banner{background:#fff7e5;border-color:#ead6aa;animation:none}
+[data-theme=light] .contest-banner .text h4{color:#7c4307}
+[data-theme=light] .contest-banner .text p{color:#665637}
+[data-theme=light] .badge-contest{color:#865000}
+[data-theme=light] .section-title a,[data-theme=light] .price-row .current,[data-theme=light] .price-row .save{color:var(--city-accent-text)}
+[data-theme=light] .price-row .old,[data-theme=light] .empty-state{color:var(--city-muted)}
+[data-theme=light] .period-shortcuts a{color:var(--city-accent-text);background:#fff1ef;border-color:#ebc3be}
+[data-theme=light] .bottom-nav{background:#fffffff5;border-color:var(--city-border)}
+[data-theme=light] .nav-item{color:var(--city-muted)}
+[data-theme=light] .nav-item.active-nav,[data-theme=light] .nav-item.active-nav .nav-label{color:var(--city-accent-text)}
+[data-theme=light] .deal-image{background:#fff2ee;border-color:#f0dcd6}
+[data-theme=light] .slider-slide .slide-overlay,[data-theme=light] .slider-slide .slide-overlay p,[data-theme=light] .slider-slide .slide-overlay h2{color:white}
+[data-theme=light] .slide-overlay .highlight{background-image:linear-gradient(135deg,#ffaca0,#ffd18a)}
+[data-theme=light] .hero-badge{color:#fff;background:#9e2530}
+[data-theme=light] .pay-btn,[data-theme=light] .discount-badge,[data-theme=light] .nav-badge{color:#fff}
+@media(max-width:390px){.city-language-group{gap:4px}.city-language-toggle{padding-inline:8px}.city-theme-toggle{min-width:32px;height:32px}.header-actions{gap:4px}.header-actions .icon-btn{width:32px;height:32px}}
+
+.city-theme-toggle{font:700 .78rem Cairo,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;min-width:64px;white-space:nowrap;line-height:1.4}.city-language-group{flex-wrap:wrap;justify-content:flex-end}.header-actions{flex-wrap:wrap;justify-content:flex-end}.city-theme-toggle:focus-visible,.city-language-toggle:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}@media(max-width:420px){.header-actions .icon-btn{display:none}.city-language-group .label{display:none}.brand{font-size:1.15rem}.city-theme-toggle{min-width:54px;padding-inline:6px}}</style><script>(()=>{'use strict';const key='cityapp.theme';const root=document.documentElement;let saved;try{saved=localStorage.getItem(key)}catch{}let theme=saved==='light'?'light':'dark';function apply(next){theme=next;root.dataset.theme=next;try{localStorage.setItem(key,next)}catch{}const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=next==='light'?'#FAF8F7':'#0A0A0A';document.querySelectorAll('[data-theme-toggle]').forEach(b=>{const en=root.lang==='en';const title=next==='dark'?(en?'Switch to light mode':'التبديل إلى الوضع الفاتح'):(en?'Switch to dark mode':'التبديل إلى الوضع الداكن');b.textContent=next==='dark'?(en?'☀ Light':'☀ فاتح'):(en?'☾ Dark':'☾ داكن');b.setAttribute('aria-label',title);b.title=title;});}root.dataset.theme=theme;document.addEventListener('DOMContentLoaded',()=>{apply(theme);document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.addEventListener('click',()=>apply(theme==='dark'?'light':'dark')));});window.addEventListener('storage',e=>{if(e.key===key&&['light','dark'].includes(e.newValue))apply(e.newValue)});})();</script></head>
 <body>
 
 <div class="app">
@@ -968,15 +1064,14 @@
                 <span class="logo-icon">🛍️</span>
                 <h1>City<span class="highlight">Deals</span><span class="badge">EG</span></h1>
             </div>
-            <div class="header-actions">
-                <div class="icon-btn" id="themeToggleBtn" title="تغيير المظهر">🌙</div>
+            <div class="header-actions"><button type="button" class="city-language-toggle" data-language-toggle>English</button><button type="button" class="city-theme-toggle" data-theme-toggle aria-label="التبديل إلى الوضع الفاتح">☀ فاتح</button>
                 <div class="icon-btn">
                     🔔
                     <span class="notification-dot"></span>
                 </div>
                 <div class="icon-btn">👤</div>
             </div>
-        </header>
+        </header><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 16px 12px"><a href="/" style="color:#ff9592;text-decoration:none;font-size:.9rem">← الصفحة الرئيسية</a><a href="/publish-offer" style="background:#EF4444;color:white;padding:8px 16px;border-radius:12px;text-decoration:none;font-weight:800">انشر عرضك</a></div>
 
         <!-- ===== FILTER ROW ===== -->
         <div class="filter-row">
@@ -1035,6 +1130,7 @@
         <div class="hero-slider">
             <div class="slider-container">
                 <div class="slider-track" id="sliderTrack">
+                    <!-- صورة الشابة الثابتة -->
                     <div class="slider-slide">
                         <img src="https://images.pexels.com/photos/1488463/pexels-photo-1488463.jpeg?auto=compress&cs=tinysrgb&w=600" alt="شابة تتسوق" loading="lazy">
                         <div class="slide-overlay">
@@ -1081,14 +1177,42 @@
         </div>
     </div>
 
+    <nav class="period-shortcuts" aria-label="اختار فترة العروض">
+        <a href="#todayTitle">عروض اليوم</a>
+        <a href="#weekTitle">عروض هذا الأسبوع</a>
+        <a href="#monthTitle">عروض هذا الشهر</a>
+    </nav>
     <!-- ===== SECTION TITLE ===== -->
     <div class="section-title">
-        <h2><span class="fire">🔥</span> عروض اليوم</h2>
+        <h2 id="todayTitle"><span class="fire">🔥</span> عروض اليوم</h2>
         <a href="#">عرض الكل →</a>
     </div>
 
     <!-- ===== DEALS LIST ===== -->
     <div class="deals-list" id="dealsList"></div>
+
+    <section class="period-section" aria-labelledby="weekTitle">
+        <div class="section-title">
+            <h2 id="weekTitle"><span aria-hidden="true">📅</span> عروض هذا الأسبوع</h2>
+        </div>
+        <div class="deals-list" id="weekDealsList"></div>
+    </section>
+    <section class="period-section" aria-labelledby="monthTitle">
+        <div class="section-title">
+            <h2 id="monthTitle"><span aria-hidden="true">🗓️</span> عروض هذا الشهر</h2>
+        </div>
+        <div class="deals-list" id="monthDealsList"></div>
+    </section>
+
+    <!-- ===== PAYMENT ===== -->
+    <div class="payment-section">
+        <button class="pay-btn" id="showPaymentBtn">
+            <span class="btn-icon">💳</span> اشتري الآن
+        </button>
+        <div class="payment-iframe-container" id="paymentIframeContainer">
+            <iframe src="https://example.com/paymob-checkout" title="بوابة الدفع الآمنة"></iframe>
+        </div>
+    </div>
 
 </div>
 
@@ -1124,28 +1248,37 @@
     const searchInput = document.getElementById('searchInput');
     const categories = document.querySelectorAll('.cat-item');
 
-    function renderDeals(filtered) {
+    function renderDealList(container, filtered, emptyText) {
         if (filtered.length === 0) {
-            dealsList.innerHTML = `<div class="empty-state"><div class="big-icon">🔍</div><p>لا توجد عروض مطابقة للبحث</p></div>`;
+            container.innerHTML = `<p class="period-empty">${cityT(emptyText)}</p>`;
             return;
         }
-        dealsList.innerHTML = filtered.map(deal => `
+        container.innerHTML = filtered.map(deal => `
             <div class="deal-card" data-category="${deal.category}">
                 <div class="deal-image">
                     ${deal.emoji}
-                    <span class="discount-badge">${deal.discount}</span>
+                    <span class="discount-badge">${cityT(deal.discount)}</span>
                 </div>
                 <div class="deal-info">
-                    <h3>${deal.title}</h3>
-                    <div class="store">🏪 ${deal.store}</div>
+                    <h3>${cityT(deal.title)}</h3>
+                    <div class="store">🏪 ${cityT(deal.store)}</div>
                     <div class="price-row">
-                        <span class="current">${deal.price}</span>
-                        <span class="old">${deal.oldPrice}</span>
-                        <span class="save">وفر ${deal.discount}</span>
+                        <span class="current">${cityT(deal.price)}</span>
+                        <span class="old">${cityT(deal.oldPrice)}</span>
+                        <span class="save">${cityT('وفر')} ${cityT(deal.discount)}</span>
                     </div>
                 </div>
             </div>
         `).join('');
+    }
+
+    const weekDealsList = document.getElementById('weekDealsList');
+    const monthDealsList = document.getElementById('monthDealsList');
+
+    function renderDeals(filtered) {
+        renderDealList(dealsList, filtered.filter(deal => (deal.period || 'today') === 'today'), 'لا توجد عروض مطابقة للبحث');
+        renderDealList(weekDealsList, filtered.filter(deal => deal.period === 'week'), 'مفيش عروض للأسبوع ده حاليًا.');
+        renderDealList(monthDealsList, filtered.filter(deal => deal.period === 'month'), 'مفيش عروض للشهر ده حاليًا.');
     }
 
     renderDeals(deals);
@@ -1171,7 +1304,15 @@
             else renderDeals(deals.filter(d => d.category === cat));
             return;
         }
-        renderDeals(deals.filter(d => d.title.toLowerCase().includes(query) || d.store.toLowerCase().includes(query)));
+        renderDeals(deals.filter(d => [d.title,d.store,cityT(d.title),cityT(d.store)].some(v=>v.toLowerCase().includes(query))));
+    });
+
+    // ===== PAYMENT TOGGLE =====
+    const payBtn = document.getElementById('showPaymentBtn');
+    const paymentContainer = document.getElementById('paymentIframeContainer');
+    payBtn.addEventListener('click', function() {
+        const isOpen = paymentContainer.classList.toggle('active');
+        this.textContent = cityT(isOpen ? '❌ إغلاق الدفع' : '💳 اشتري الآن');
     });
 
     // ===== DROPDOWN =====
@@ -1224,13 +1365,13 @@
 
     function updateLocationText() {
         if (selectedLocation && selectedArea) {
-            locationText.textContent = `${selectedLocation} - ${selectedArea}`;
+            locationText.textContent = `${cityT(selectedLocation)} - ${cityT(selectedArea)}`;
             locationBtn.classList.add('active-filter');
         } else if (selectedLocation) {
-            locationText.textContent = selectedLocation;
+            locationText.textContent = cityT(selectedLocation);
             locationBtn.classList.add('active-filter');
         } else {
-            locationText.textContent = 'المحافظات';
+            locationText.textContent = cityT('المحافظات');
             locationBtn.classList.remove('active-filter');
         }
     }
@@ -1240,10 +1381,10 @@
             e.stopPropagation();
             selectedCategory = this.dataset.category;
             if (selectedCategory) {
-                categoryText.textContent = selectedCategory;
+                categoryText.textContent = cityT(selectedCategory);
                 categoryBtn.classList.add('active-filter');
             } else {
-                categoryText.textContent = 'الفئات';
+                categoryText.textContent = cityT('الفئات');
                 categoryBtn.classList.remove('active-filter');
             }
             categoryDropdown.classList.remove('show');
@@ -1256,6 +1397,10 @@
         document.querySelectorAll('.dropdown-submenu').forEach(s => s.classList.remove('show'));
     });
 
+    document.querySelectorAll('.dropdown-menu').forEach(menu => {
+        menu.addEventListener('click', function(e) { e.stopPropagation(); });
+    });
+
     // ===== BOTTOM NAV =====
     document.querySelectorAll('.nav-item').forEach(item => {
         item.addEventListener('click', function() {
@@ -1264,42 +1409,7 @@
         });
     });
 
-    // ===== 🌗 THEME SWITCHER =====
-    const themeToggleBtn = document.getElementById('themeToggleBtn');
-    const themes = ['dark', 'light', 'system'];
-    let currentThemeIndex = localStorage.getItem('citydeals-theme-index') 
-        ? parseInt(localStorage.getItem('citydeals-theme-index')) 
-        : 0; 
-
-    function applyTheme(theme) {
-        const root = document.documentElement;
-        if (theme === 'light') {
-            root.setAttribute('data-theme', 'light');
-            themeToggleBtn.textContent = '☀️';
-        } else if (theme === 'dark') {
-            root.removeAttribute('data-theme');
-            themeToggleBtn.textContent = '🌙';
-        } else if (theme === 'system') {
-            themeToggleBtn.textContent = '⚙️';
-            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-                root.setAttribute('data-theme', 'light');
-            } else {
-                root.removeAttribute('data-theme');
-            }
-        }
-    }
-
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-        if (themes[currentThemeIndex] === 'system') applyTheme('system');
-    });
-
-    themeToggleBtn.addEventListener('click', () => {
-        currentThemeIndex = (currentThemeIndex + 1) % themes.length;
-        localStorage.setItem('citydeals-theme-index', currentThemeIndex);
-        applyTheme(themes[currentThemeIndex]);
-    });
-
-    applyTheme(themes[currentThemeIndex]);
+    console.log('✅ CityDeals EG - V9 (صورة الشابة الثابتة)');
 </script>
 
 </body>
